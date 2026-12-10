@@ -1,0 +1,88 @@
+
+BEGIN;
+
+INSERT INTO employee
+    (employee_id, full_name, phone, address, role, email, member_type)
+VALUES
+    (1, 'Sarah Ahmad', '0599000001', 'Qalqilya, Palestine', 'Animal Caretaker', 'sarah.ahmad@example.org', 'Employee'),
+    (2, 'Omar Khalil', '0599000002', 'Nablus, Palestine', 'Veterinarian', 'omar.khalil@example.org', 'Employee'),
+    (3, 'Lina Nasser', '0599000003', 'Tulkarm, Palestine', 'Adoption Officer', 'lina.nasser@example.org', 'Employee'),
+    (4, 'Yazan Saleh', '0599000004', 'Jenin, Palestine', 'Shelter Assistant', 'yazan.saleh@example.org', 'Volunteer'),
+    (5, 'Noor Hamdan', '0599000005', 'Ramallah, Palestine', 'Foster Coordinator', 'noor.hamdan@example.org', 'Volunteer');
+
+INSERT INTO animal
+    (animal_id, responsible_employee_id, name, species, breed, sex,
+     estimated_age_years, arrival_date, current_status, found_location, rescue_reason)
+VALUES
+    (1, 1, 'Bella', 'Dog', 'German Shepherd', 'Female', 2.0, '2026-10-01', 'Available', 'Qalqilya city center', 'Abandoned near the market'),
+    (2, 2, 'Milo', 'Cat', 'Persian', 'Male', 1.0, '2026-10-02', 'Under Treatment', 'Nablus old town', 'Found sick and dehydrated'),
+    (3, 4, 'Luna', 'Cat', 'Siamese', 'Female', 3.0, '2026-10-03', 'In Foster Care', 'Tulkarm residential area', 'Injured after a road accident'),
+    (4, 1, 'Rocky', 'Dog', 'Labrador', 'Male', 4.0, '2026-10-04', 'Adopted', 'Jenin bus station', 'Abandoned by previous owner'),
+    (5, NULL, 'Coco', 'Bird', 'Parrot', 'Unknown', 1.0, '2026-10-05', 'Available', 'Ramallah park', 'Found with an injured wing');
+
+INSERT INTO medical_record
+    (record_id, animal_id, employee_id, examination_date, diagnosis, treatment, notes)
+VALUES
+    (1, 1, 2, '2026-10-02', 'General checkup', 'Vaccination and vitamins', 'Animal is in good condition'),
+    (2, 2, 2, '2026-10-03', 'Dehydration and fever', 'Fluids and prescribed medication', 'Follow-up examination required'),
+    (3, 3, 2, '2026-10-04', 'Leg injury', 'Wound cleaning and bandage', 'Limit movement during recovery'),
+    (4, 4, 2, '2026-10-05', 'Minor skin infection', 'Topical treatment', 'Condition improved after treatment'),
+    (5, 5, 2, '2026-10-06', 'Wing injury', 'Wound care and rest', 'Recheck the wing after one week');
+
+INSERT INTO adopter
+    (adopter_id, full_name, phone, email, address)
+VALUES
+    (1, 'Ahmad Mansour', '0569000001', 'ahmad.mansour@example.com', 'Qalqilya, Palestine'),
+    (2, 'Rana Odeh', '0569000002', 'rana.odeh@example.com', 'Nablus, Palestine'),
+    (3, 'Khaled Darwish', '0569000003', 'khaled.darwish@example.com', 'Tulkarm, Palestine'),
+    (4, 'Maya Salim', '0569000004', 'maya.salim@example.com', 'Jenin, Palestine'),
+    (5, 'Huda Barakat', '0569000005', 'huda.barakat@example.com', 'Ramallah, Palestine');
+
+INSERT INTO adoption_application
+    (application_id, adopter_id, animal_id, application_date, application_status, adoption_date)
+VALUES
+    (1, 1, 1, '2026-10-10', 'Pending', NULL),
+    (2, 2, 2, '2026-10-11', 'Approved', NULL),
+    (3, 3, 3, '2026-10-12', 'Rejected', NULL),
+    (4, 4, 4, '2026-10-13', 'Completed', '2026-11-01'),
+    (5, 5, 5, '2026-10-14', 'Pending', NULL);
+
+INSERT INTO foster_caregiver
+    (caregiver_id, full_name, phone, address)
+VALUES
+    (1, 'Dina Khalil', '0568000001', 'Qalqilya, Palestine'),
+    (2, 'Sami Younis', '0568000002', 'Nablus, Palestine'),
+    (3, 'Ruba Issa', '0568000003', 'Tulkarm, Palestine'),
+    (4, 'Fadi Zaid', '0568000004', 'Jenin, Palestine'),
+    (5, 'Mariam Saad', '0568000005', 'Ramallah, Palestine');
+
+INSERT INTO foster_placement
+    (placement_id, animal_id, caregiver_id, start_date, end_date)
+VALUES
+    (1, 3, 1, '2026-10-04', NULL),
+    (2, 1, 2, '2026-10-05', '2026-10-20'),
+    (3, 2, 3, '2026-10-07', '2026-10-15'),
+    (4, 4, 4, '2026-10-09', '2026-10-30'),
+    (5, 5, 5, '2026-10-11', '2026-10-25');
+
+INSERT INTO donor
+    (donor_id, full_name, phone, email, address)
+VALUES
+    (1, 'Maha Ibrahim', '0567000001', 'maha.ibrahim@example.com', 'Qalqilya, Palestine'),
+    (2, 'Tareq Hamdan', '0567000002', 'tareq.hamdan@example.com', 'Nablus, Palestine'),
+    (3, 'Salma Naji', '0567000003', NULL, 'Tulkarm, Palestine'),
+    (4, 'Bilal Shami', NULL, 'bilal.shami@example.com', 'Jenin, Palestine'),
+    (5, 'Reem Awad', '0567000005', NULL, NULL);
+
+INSERT INTO donation
+    (donation_id, donor_id, donation_date, donation_type,
+     amount_or_estimated_value, description)
+VALUES
+    (1, 1, '2026-10-15', 'Cash', 100.00, 'Financial support for animal food'),
+    (2, 2, '2026-10-16', 'Food', 50.00, 'Dry food for dogs and cats'),
+    (3, 3, '2026-10-17', 'Medicine', 75.00, 'Medical supplies and medicines'),
+    (4, 4, '2026-10-18', 'Supplies', 40.00, 'Blankets and cleaning materials'),
+    (5, NULL, '2026-10-19', 'Cash', 25.00, 'Anonymous cash donation');
+
+COMMIT;
+
