@@ -1,0 +1,362 @@
+<mxfile host="Electron" agent="ChatGPT">
+  <diagram name="UML Class Diagram - Animal Rescue" id="page_2">
+    <mxGraphModel dx="1294" dy="919" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_85" edge="1" parent="1" source="umlclass_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="umlclass_13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_89" edge="1" parent="1" source="umlclass_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="umlclass_27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_93" edge="1" parent="1" source="umlclass_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="umlclass_27" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="50" />
+              <mxPoint x="1760" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_97" edge="1" parent="1" source="umlclass_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="umlclass_45" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_101" edge="1" parent="1" source="umlclass_36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="umlclass_45" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_105" edge="1" parent="1" source="umlclass_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="umlclass_78" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1400" y="380" />
+              <mxPoint x="1400" y="1450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_109" edge="1" parent="1" source="umlclass_55" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="umlclass_78" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_113" edge="1" parent="1" source="umlclass_62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;endArrow=none;startArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="umlclass_70" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_3" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="Employee" vertex="1">
+          <mxGeometry height="242" width="360" x="80" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_4" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ employeeID : String {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_5" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ fullName : String" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_6" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ phoneNumber : String" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_7" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ address : String" vertex="1">
+          <mxGeometry height="26" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_8" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ role : String" vertex="1">
+          <mxGeometry height="26" width="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_9" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ email : String" vertex="1">
+          <mxGeometry height="26" width="360" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_10" parent="umlclass_3" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="op_11" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ assignAnimal() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="op_12" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ getAssignedAnimals() : List&lt;Animal&gt;" vertex="1">
+          <mxGeometry height="26" width="360" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_13" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="Animal" vertex="1">
+          <mxGeometry height="346" width="360" x="820" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_14" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ animalID : String {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_15" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ name : String [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_16" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ species : String" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_17" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ breed : String [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_18" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ sex : String [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_19" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ estimatedAge : int [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_20" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ arrivalDate : Date" vertex="1">
+          <mxGeometry height="26" width="360" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_21" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ status : String" vertex="1">
+          <mxGeometry height="26" width="360" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_22" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ foundLocation : String" vertex="1">
+          <mxGeometry height="26" width="360" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_23" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ rescueReason : String" vertex="1">
+          <mxGeometry height="26" width="360" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_24" parent="umlclass_13" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="op_25" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ updateStatus() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="op_26" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ getMedicalRecords() : List&lt;MedicalRecord&gt;" vertex="1">
+          <mxGeometry height="26" width="360" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_27" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="MedicalRecord" vertex="1">
+          <mxGeometry height="216" width="360" x="1580" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_28" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ recordID : String {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_29" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ examinationDate : Date" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_30" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ diagnosis : String" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_31" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ treatment : String" vertex="1">
+          <mxGeometry height="26" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_32" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ notes : String" vertex="1">
+          <mxGeometry height="26" width="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_33" parent="umlclass_27" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="op_34" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ createRecord() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="op_35" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ updateRecord() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_36" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="Adopter" vertex="1">
+          <mxGeometry height="216" width="360" x="80" y="773" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_37" parent="umlclass_36" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ adopterID : int {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_38" parent="umlclass_36" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ fullName : String" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_39" parent="umlclass_36" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ phoneNumber : String" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_40" parent="umlclass_36" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ email : String" vertex="1">
+          <mxGeometry height="26" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_41" parent="umlclass_36" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ address : String" vertex="1">
+          <mxGeometry height="26" width="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_42" parent="umlclass_36" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="op_43" parent="umlclass_36" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ submitApplication() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="op_44" parent="umlclass_36" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ getApplications() : List&lt;AdoptionApplication&gt;" vertex="1">
+          <mxGeometry height="26" width="360" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_45" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="AdoptionApplication" vertex="1">
+          <mxGeometry height="242" width="360" x="820" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_46" parent="umlclass_45" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ applicationID : int {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_47" parent="umlclass_45" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ applicationDate : Date" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_48" parent="umlclass_45" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ status : String" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_49" parent="umlclass_45" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ adoptionDate : Date [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_50" parent="umlclass_45" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="op_51" parent="umlclass_45" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ updateStatus() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="op_52" parent="umlclass_45" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ approve() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="op_53" parent="umlclass_45" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ reject() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="op_54" parent="umlclass_45" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ completeAdoption() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_55" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="FosterCaregiver" vertex="1">
+          <mxGeometry height="164" width="360" x="1580" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_56" parent="umlclass_55" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ caregiverID : int {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_57" parent="umlclass_55" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ fullName : String" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_58" parent="umlclass_55" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ phoneNumber : String" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_59" parent="umlclass_55" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ address : String" vertex="1">
+          <mxGeometry height="26" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_60" parent="umlclass_55" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="op_61" parent="umlclass_55" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ acceptAnimal() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_62" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="Donor" vertex="1">
+          <mxGeometry height="190" width="360" x="80" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_63" parent="umlclass_62" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ donorID : int {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_64" parent="umlclass_62" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ name : String [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_65" parent="umlclass_62" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ phoneNumber : String [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_66" parent="umlclass_62" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ email : String [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_67" parent="umlclass_62" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ address : String [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_68" parent="umlclass_62" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="op_69" parent="umlclass_62" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ makeDonation() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_70" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="Donation" vertex="1">
+          <mxGeometry height="190" width="360" x="820" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_71" parent="umlclass_70" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ donationID : int {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_72" parent="umlclass_70" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ donationDate : Date" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_73" parent="umlclass_70" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ donationType : String" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_74" parent="umlclass_70" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ amountOrEstimatedValue : Decimal" vertex="1">
+          <mxGeometry height="26" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_75" parent="umlclass_70" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ description : String" vertex="1">
+          <mxGeometry height="26" width="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_76" parent="umlclass_70" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="op_77" parent="umlclass_70" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ recordDonation() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="umlclass_78" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="FosterPlacement" vertex="1">
+          <mxGeometry height="164" width="360" x="1580" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_79" parent="umlclass_78" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ placementID : int {PK}" vertex="1">
+          <mxGeometry height="26" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_80" parent="umlclass_78" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ startDate : Date" vertex="1">
+          <mxGeometry height="26" width="360" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_81" parent="umlclass_78" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ endDate : Date [0..1]" vertex="1">
+          <mxGeometry height="26" width="360" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_82" parent="umlclass_78" style="line;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="op_83" parent="umlclass_78" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ startPlacement() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="op_84" parent="umlclass_78" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ endPlacement() : void" vertex="1">
+          <mxGeometry height="26" width="360" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="v_86" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="430" y="269" as="geometry" />
+        </mxCell>
+        <mxCell id="v_87" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="750" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="v_88" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="cares for" vertex="1">
+          <mxGeometry height="24" width="120" x="570" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="v_90" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="1 .. 1" vertex="1">
+          <mxGeometry height="24" width="58" x="1185" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="v_91" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="1480" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="v_92" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="has medical records" vertex="1">
+          <mxGeometry height="24" width="190" x="1310" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="v_94" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="1 .. 1" vertex="1">
+          <mxGeometry height="24" width="58" x="260" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="v_95" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="1690" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="v_96" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="is responsible for" vertex="1">
+          <mxGeometry height="24" width="220" x="900" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="v_98" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="1 .. 1" vertex="1">
+          <mxGeometry height="24" width="58" x="1000" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="v_99" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="1000" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="v_100" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="receives applications" vertex="1">
+          <mxGeometry height="24" width="190" x="1050" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="v_102" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="1 .. 1" vertex="1">
+          <mxGeometry height="24" width="58" x="450" y="888" as="geometry" />
+        </mxCell>
+        <mxCell id="v_103" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="740" y="906" as="geometry" />
+        </mxCell>
+        <mxCell id="v_104" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="submits" vertex="1">
+          <mxGeometry height="24" width="90" x="590" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="v_106" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="1 .. 1" vertex="1">
+          <mxGeometry height="24" width="58" x="1185" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="v_107" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="1500" y="1403" as="geometry" />
+        </mxCell>
+        <mxCell id="v_108" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;rotation=0;fontColor=#FFFFFF;" value="has foster placements" vertex="1">
+          <mxGeometry height="24" width="210" x="1300" y="952" as="geometry" />
+        </mxCell>
+        <mxCell id="v_110" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="1 .. 1" vertex="1">
+          <mxGeometry height="24" width="58" x="1770" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="v_111" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="1770" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="v_112" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="provides care through" vertex="1">
+          <mxGeometry height="24" width="190" x="1680" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="v_114" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..1" vertex="1">
+          <mxGeometry height="24" width="58" x="460" y="1370" as="geometry" />
+        </mxCell>
+        <mxCell id="v_115" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;" value="0..*" vertex="1">
+          <mxGeometry height="24" width="58" x="740" y="1376" as="geometry" />
+        </mxCell>
+        <mxCell id="v_116" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=1;" value="makes" vertex="1">
+          <mxGeometry height="24" width="80" x="610" y="1376" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
