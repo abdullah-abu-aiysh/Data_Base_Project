@@ -1,0 +1,173 @@
+
+CREATE TABLE employee (
+    employee_id INTEGER CONSTRAINT pk_employee PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    phone_number VARCHAR(30) NOT NULL,
+    address TEXT NOT NULL,
+    role VARCHAR(80) NOT NULL,
+    email VARCHAR(254) NOT NULL
+);
+
+CREATE TABLE animal (
+    animal_id INTEGER CONSTRAINT pk_animal PRIMARY KEY,
+    name VARCHAR(100),
+    species VARCHAR(50) NOT NULL,
+    breed VARCHAR(80),
+    sex VARCHAR(10),
+    estimated_age_years INTEGER,
+    arrival_date DATE NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    found_location TEXT NOT NULL,
+    rescue_reason TEXT NOT NULL,
+    CONSTRAINT chk_animal_sex
+        CHECK (sex IN ('Male', 'Female', 'Unknown') OR sex IS NULL),
+    CONSTRAINT chk_animal_age
+        CHECK (estimated_age_years IS NULL OR estimated_age_years >= 0),
+    CONSTRAINT chk_animal_status
+        CHECK (status IN ('Available', 'Under Treatment', 'In Foster Care', 'Adopted', 'Released'))
+);
+
+-- Employee (0..*) ---- cares for / animal_care ---- (0..*) Animal
+-- Many-to-many relationship, resolved with an associative table.
+CREATE TABLE animal_care (
+    animal_id INTEGER NOT NULL,
+    employee_id INTEGER NOT NULL,
+    CONSTRAINT pk_animal_care PRIMARY KEY (animal_id, employee_id)
+);
+
+CREATE TABLE medical_record (
+    record_id INTEGER CONSTRAINT pk_medical_record PRIMARY KEY,
+    animal_id INTEGER NOT NULL,
+    employee_id INTEGER NOT NULL,
+    examination_date DATE NOT NULL,
+    diagnosis TEXT NOT NULL,
+    treatment TEXT NOT NULL,
+    notes TEXT
+);
+
+CREATE TABLE adopter (
+    adopter_id INTEGER CONSTRAINT pk_adopter PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    phone_number VARCHAR(30) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    address TEXT NOT NULL
+);
+
+CREATE TABLE adoption_application (
+    application_id INTEGER CONSTRAINT pk_adoption_application PRIMARY KEY,
+    adopter_id INTEGER NOT NULL,
+    animal_id INTEGER NOT NULL,
+    application_date DATE NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    adoption_date DATE,
+    CONSTRAINT chk_application_status
+        CHECK (status IN ('Pending', 'Approved', 'Rejected', 'Completed', 'Cancelled')),
+    CONSTRAINT chk_application_adoption_date
+        CHECK (
+            (status = 'Completed' AND adoption_date IS NOT NULL)
+            OR
+            (status <> 'Completed' AND adoption_date IS NULL)
+        )
+);
+
+CREATE TABLE foster_caregiver (
+    caregiver_id INTEGER CONSTRAINT pk_foster_caregiver PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    phone_number VARCHAR(30) NOT NULL,
+    address TEXT NOT NULL
+);
+
+CREATE TABLE foster_placement (
+    placement_id INTEGER CONSTRAINT pk_foster_placement PRIMARY KEY,
+    animal_id INTEGER NOT NULL,
+    caregiver_id INTEGER NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE,
+    CONSTRAINT chk_foster_dates
+        CHECK (end_date IS NULL OR end_date >= start_date)
+);
+
+CREATE TABLE donor (
+    donor_id INTEGER CONSTRAINT pk_donor PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    phone_number VARCHAR(30),
+    email VARCHAR(254),
+    address TEXT
+);
+
+CREATE TABLE donation (
+    donation_id INTEGER CONSTRAINT pk_donation PRIMARY KEY,
+    donor_id INTEGER,
+    donation_date DATE NOT NULL,
+    donation_type VARCHAR(20) NOT NULL,
+    amount_or_estimated_value NUMERIC(12,2) NOT NULL,
+    description TEXT,
+    CONSTRAINT chk_donation_type
+        CHECK (donation_type IN ('Cash', 'Food', 'Medicine', 'Supplies', 'Other')),
+    CONSTRAINT chk_donation_value
+        CHECK (amount_or_estimated_value > 0)
+);
+
+ALTER TABLE animal_care
+    ADD CONSTRAINT fk_animal_care_employee
+    FOREIGN KEY (employee_id)
+    REFERENCES employee (employee_id)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE;
+
+ALTER TABLE animal_care
+    ADD CONSTRAINT fk_animal_care_animal
+    FOREIGN KEY (animal_id)
+    REFERENCES animal (animal_id)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE;
+
+ALTER TABLE medical_record
+    ADD CONSTRAINT fk_medical_record_animal
+    FOREIGN KEY (animal_id)
+    REFERENCES animal (animal_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
+
+ALTER TABLE medical_record
+    ADD CONSTRAINT fk_medical_record_employee
+    FOREIGN KEY (employee_id)
+    REFERENCES employee (employee_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
+
+ALTER TABLE adoption_application
+    ADD CONSTRAINT fk_application_adopter
+    FOREIGN KEY (adopter_id)
+    REFERENCES adopter (adopter_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
+
+ALTER TABLE adoption_application
+    ADD CONSTRAINT fk_application_animal
+    FOREIGN KEY (animal_id)
+    REFERENCES animal (animal_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
+
+ALTER TABLE foster_placement
+    ADD CONSTRAINT fk_foster_placement_animal
+    FOREIGN KEY (animal_id)
+    REFERENCES animal (animal_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
+
+ALTER TABLE foster_placement
+    ADD CONSTRAINT fk_foster_placement_caregiver
+    FOREIGN KEY (caregiver_id)
+    REFERENCES foster_caregiver (caregiver_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
+
+ALTER TABLE donation
+    ADD CONSTRAINT fk_donation_donor
+    FOREIGN KEY (donor_id)
+    REFERENCES donor (donor_id)
+    ON UPDATE CASCADE
+    ON DELETE SET NULL;
+
