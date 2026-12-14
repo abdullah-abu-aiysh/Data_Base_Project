@@ -4,8 +4,8 @@ import com.animalrescue.model.AppUser;
 import java.util.Arrays;
 
 /**
- * TEMPORARY login with one built-in test account, until the JDBC UserDao exists.
- * The test account is listed in README.md. Remove this class afterwards.
+ * Login used when there is no db.properties (sample-data mode).
+ * The test account is listed in README.md.
  */
 class InMemoryUserDao implements UserDao {
 

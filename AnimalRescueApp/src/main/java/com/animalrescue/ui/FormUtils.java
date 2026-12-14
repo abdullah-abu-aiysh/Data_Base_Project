@@ -269,7 +269,28 @@ public final class FormUtils {
     }
 
     public static void showDbError(Component parent, String action, SQLException e) {
-        JOptionPane.showMessageDialog(parent, action + "\n" + e.getMessage(), "خطأ", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(parent, action + "\n" + dbErrorText(e), "خطأ", JOptionPane.ERROR_MESSAGE);
+    }
+
+    /** An Arabic explanation for the PostgreSQL errors a user can cause, by SQLSTATE. */
+    public static String dbErrorText(SQLException e) {
+        String state = e.getSQLState() == null ? "" : e.getSQLState();
+        if (state.equals("23505")) {
+            return "هذا الرقم مستخدم مسبقاً، اختر رقماً آخر.";
+        }
+        if (state.equals("23503")) {
+            return e.getMessage() != null && e.getMessage().contains("is still referenced")
+                    ? "لا يمكن الحذف لأن هذا السجل مرتبط بسجلات أخرى (مثل السجلات الطبية أو طلبات التبني)."
+                    : "السجل المختار في القائمة غير موجود في قاعدة البيانات.";
+        }
+        if (state.equals("23514")) {
+            return "القيمة المدخلة لا تحقق شروط الجدول (CHECK).";
+        }
+        if (state.startsWith("08") || state.equals("28P01") || state.equals("3D000")) {
+            return "تعذّر الاتصال بقاعدة البيانات. تأكد من تشغيل PostgreSQL ومن الإعدادات في db.properties.\n("
+                    + e.getMessage() + ")";
+        }
+        return e.getMessage();
     }
 
     public static void showInfo(Component parent, String message) {

@@ -1,5 +1,6 @@
 package com.animalrescue.ui;
 
+import com.animalrescue.dao.DaoFactory;
 import com.animalrescue.model.AppUser;
 import java.awt.CardLayout;
 import java.awt.Dimension;
@@ -24,7 +25,10 @@ public class MainFrame extends javax.swing.JFrame {
     public MainFrame(AppUser user) {
         initComponents();
         lblUser.setText("المستخدم: " + user.getFullName());
-        lblStatus.setText("تاريخ اليوم: " + LocalDate.now());
+        lblStatus.setText("تاريخ اليوم: " + LocalDate.now() + "    |    "
+                + (DaoFactory.isUsingDatabase()
+                        ? "متصل بقاعدة بيانات PostgreSQL"
+                        : "وضع تجريبي: بيانات مؤقتة (لا يوجد ملف db.properties)"));
 
         addPage("Home", new HomePanel(user), btnNavHome);
         addPage("Animals", new AnimalPanel(), btnNavAnimals);

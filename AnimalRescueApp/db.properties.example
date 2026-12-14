@@ -1,0 +1,7 @@
+# Copy this file to "db.properties" (same folder) and fill in your own values.
+# db.properties is ignored by Git, so your password stays on your computer.
+# Without db.properties the program runs on temporary sample data.
+
+db.url=jdbc:postgresql://localhost:5432/animal_rescue
+db.user=postgres
+db.password=CHANGE_ME
