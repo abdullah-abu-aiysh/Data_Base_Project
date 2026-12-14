@@ -10,11 +10,11 @@ import java.util.function.BiPredicate;
 import java.util.function.ToIntFunction;
 
 /**
- * TEMPORARY implementation of {@link CrudDao} that keeps rows in memory,
- * so the screens can be built and tested before the JDBC classes exist.
+ * Implementation of {@link CrudDao} that keeps rows in memory, used when
+ * there is no db.properties, so the screens can be shown without a database.
  * Data is lost when the program closes.
  *
- * Remove it once every table has a real JDBC DAO.
+ * With db.properties the JDBC classes (AnimalDAO, ...) are used instead.
  */
 public class InMemoryDao<T> implements CrudDao<T> {
 

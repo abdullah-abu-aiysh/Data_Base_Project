@@ -2,6 +2,7 @@ package com.animalrescue.dao;
 
 import static com.animalrescue.dao.InMemoryDao.anyContains;
 
+import com.animalrescue.db.DBConnection;
 import com.animalrescue.model.Adopter;
 import com.animalrescue.model.AdoptionApplication;
 import com.animalrescue.model.Animal;
@@ -15,65 +16,68 @@ import com.animalrescue.model.MedicalRecord;
 /**
  * The one place where the screens get their DAOs.
  *
- * TODO (database team): when the JDBC classes are ready, replace each
- * "new InMemoryDao<>(...)" with the real class, for example
- *     private static final CrudDao<Animal> ANIMALS = new AnimalDAO();
- *     private static final UserDao USERS = new AppUserDAO();
- * Nothing in the ui package needs to change.
+ * - When db.properties exists, every DAO is the JDBC class (PostgreSQL).
+ * - Otherwise the program runs on temporary in-memory sample data, so the
+ *   screens can still be shown without a database.
  */
 public final class DaoFactory {
 
-    private static final UserDao USERS = new InMemoryUserDao();
+    private static final boolean USE_DATABASE = DBConnection.isConfigured();
 
-    private static final CrudDao<Animal> ANIMALS = new InMemoryDao<>(
+    private static final UserDao USERS = USE_DATABASE ? new AppUserDAO() : new InMemoryUserDao();
+
+    private static final CrudDao<Animal> ANIMALS = USE_DATABASE ? new AnimalDAO() : new InMemoryDao<>(
             Animal::getAnimalId,
             (a, k) -> anyContains(k, a.getName(), a.getSpecies(), a.getBreed(),
                     a.getStatus(), a.getFoundLocation(), a.getRescueReason()),
             SampleData.animals());
 
-    private static final CrudDao<Employee> EMPLOYEES = new InMemoryDao<>(
+    private static final CrudDao<Employee> EMPLOYEES = USE_DATABASE ? new EmployeeDAO() : new InMemoryDao<>(
             Employee::getEmployeeId,
             (e, k) -> anyContains(k, e.getFullName(), e.getPhoneNumber(),
                     e.getAddress(), e.getRole(), e.getEmail()),
             SampleData.employees());
 
-    private static final CrudDao<Adopter> ADOPTERS = new InMemoryDao<>(
+    private static final CrudDao<Adopter> ADOPTERS = USE_DATABASE ? new AdopterDAO() : new InMemoryDao<>(
             Adopter::getAdopterId,
             (d, k) -> anyContains(k, d.getFullName(), d.getPhoneNumber(), d.getEmail(), d.getAddress()),
             SampleData.adopters());
 
-    private static final CrudDao<MedicalRecord> MEDICAL_RECORDS = new InMemoryDao<>(
+    private static final CrudDao<MedicalRecord> MEDICAL_RECORDS = USE_DATABASE ? new MedicalRecordDAO() : new InMemoryDao<>(
             MedicalRecord::getRecordId,
             (m, k) -> anyContains(k, m.getDiagnosis(), m.getTreatment(), m.getNotes(), m.getExaminationDate()),
             SampleData.medicalRecords());
 
-    private static final CrudDao<AdoptionApplication> APPLICATIONS = new InMemoryDao<>(
+    private static final CrudDao<AdoptionApplication> APPLICATIONS = USE_DATABASE ? new AdoptionApplicationDAO() : new InMemoryDao<>(
             AdoptionApplication::getApplicationId,
             (a, k) -> anyContains(k, a.getStatus(), a.getApplicationDate(), a.getAdoptionDate()),
             SampleData.applications());
 
-    private static final CrudDao<FosterCaregiver> CAREGIVERS = new InMemoryDao<>(
+    private static final CrudDao<FosterCaregiver> CAREGIVERS = USE_DATABASE ? new FosterCaregiverDAO() : new InMemoryDao<>(
             FosterCaregiver::getCaregiverId,
             (c, k) -> anyContains(k, c.getFullName(), c.getPhoneNumber(), c.getAddress()),
             SampleData.caregivers());
 
-    private static final CrudDao<FosterPlacement> PLACEMENTS = new InMemoryDao<>(
+    private static final CrudDao<FosterPlacement> PLACEMENTS = USE_DATABASE ? new FosterPlacementDAO() : new InMemoryDao<>(
             FosterPlacement::getPlacementId,
             (p, k) -> anyContains(k, p.getStartDate(), p.getEndDate()),
             SampleData.placements());
 
-    private static final CrudDao<Donor> DONORS = new InMemoryDao<>(
+    private static final CrudDao<Donor> DONORS = USE_DATABASE ? new DonorDAO() : new InMemoryDao<>(
             Donor::getDonorId,
             (d, k) -> anyContains(k, d.getName(), d.getPhoneNumber(), d.getEmail(), d.getAddress()),
             SampleData.donors());
 
-    private static final CrudDao<Donation> DONATIONS = new InMemoryDao<>(
+    private static final CrudDao<Donation> DONATIONS = USE_DATABASE ? new DonationDAO() : new InMemoryDao<>(
             Donation::getDonationId,
             (d, k) -> anyContains(k, d.getDonationType(), d.getDescription(), d.getDonationDate()),
             SampleData.donations());
 
     private DaoFactory() {
     }
+
+    /** True when the program works on PostgreSQL, false on temporary sample data. */
+    public static boolean isUsingDatabase() { return USE_DATABASE; }
 
     public static UserDao userDao() { return USERS; }
     public static CrudDao<Animal> animalDao() { return ANIMALS; }
