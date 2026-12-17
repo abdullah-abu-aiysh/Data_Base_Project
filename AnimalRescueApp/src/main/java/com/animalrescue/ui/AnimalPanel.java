@@ -15,6 +15,7 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
     public AnimalPanel() {
         initComponents();
         crud = new CrudController<>(this, this, tblAnimals, txtId, txtSearch);
+        cmbStatus.setToolTipText("«تم تبنيه» و«في رعاية مؤقتة» تتغيران تلقائياً من شاشتي طلبات التبني والرعاية المؤقتة");
     }
 
     @Override
@@ -69,7 +70,7 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
         a.setBreed(FormUtils.optional(txtBreed, "السلالة", 80));
         a.setSex(ArabicLabels.toDb(ArabicLabels.SEX, FormUtils.selected(cmbSex)));
         a.setEstimatedAgeYears(FormUtils.optionalNonNegativeInt(txtAge, "العمر التقديري"));
-        a.setArrivalDate(FormUtils.requiredDate(txtArrivalDate, "تاريخ الوصول"));
+        a.setArrivalDate(FormUtils.requiredDate(dtArrivalDate, "تاريخ الوصول"));
         a.setStatus(ArabicLabels.toDb(ArabicLabels.ANIMAL_STATUS, FormUtils.selected(cmbStatus)));
         a.setFoundLocation(FormUtils.required(txtFoundLocation, "مكان العثور", 0));
         a.setRescueReason(FormUtils.required(txtRescueReason, "سبب الإنقاذ", 0));
@@ -83,7 +84,7 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
         txtBreed.setText(FormUtils.text(a.getBreed()));
         cmbSex.setSelectedItem(ArabicLabels.toArabic(ArabicLabels.SEX, a.getSex()));
         txtAge.setText(FormUtils.text(a.getEstimatedAgeYears()));
-        txtArrivalDate.setText(FormUtils.text(a.getArrivalDate()));
+        dtArrivalDate.setDate(a.getArrivalDate());
         cmbStatus.setSelectedItem(ArabicLabels.toArabic(ArabicLabels.ANIMAL_STATUS, a.getStatus()));
         txtFoundLocation.setText(a.getFoundLocation());
         txtRescueReason.setText(a.getRescueReason());
@@ -96,7 +97,7 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
         txtBreed.setText("");
         cmbSex.setSelectedIndex(0);
         txtAge.setText("");
-        txtArrivalDate.setText("");
+        dtArrivalDate.setDate(null);
         cmbStatus.setSelectedIndex(0);
         txtFoundLocation.setText("");
         txtRescueReason.setText("");
@@ -129,7 +130,7 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
         lblAge = new javax.swing.JLabel();
         txtAge = new javax.swing.JTextField();
         lblArrivalDate = new javax.swing.JLabel();
-        txtArrivalDate = new javax.swing.JTextField();
+        dtArrivalDate = new com.animalrescue.ui.DateField();
         lblStatus = new javax.swing.JLabel();
         cmbStatus = new javax.swing.JComboBox<>();
         lblFoundLocation = new javax.swing.JLabel();
@@ -162,7 +163,7 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
 
         pnlTop.setLayout(new java.awt.BorderLayout(0, 5));
 
-        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات الحيوان (التواريخ بالصيغة 2026-10-01)"));
+        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات الحيوان"));
         pnlForm.setLayout(new java.awt.GridBagLayout());
 
         lblId.setText("رقم الحيوان *");
@@ -281,7 +282,6 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         pnlForm.add(lblArrivalDate, gridBagConstraints);
 
-        txtArrivalDate.setColumns(16);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -289,7 +289,7 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnlForm.add(txtArrivalDate, gridBagConstraints);
+        pnlForm.add(dtArrivalDate, gridBagConstraints);
 
         lblStatus.setText("الحالة *");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -481,7 +481,7 @@ public class AnimalPanel extends javax.swing.JPanel implements Page, CrudScreen<
     private javax.swing.JScrollPane scrollTable;
     private javax.swing.JTable tblAnimals;
     private javax.swing.JTextField txtAge;
-    private javax.swing.JTextField txtArrivalDate;
+    private com.animalrescue.ui.DateField dtArrivalDate;
     private javax.swing.JTextField txtBreed;
     private javax.swing.JTextField txtFoundLocation;
     private javax.swing.JTextField txtId;

@@ -3,6 +3,7 @@ package com.animalrescue.dao;
 import com.animalrescue.model.Adopter;
 import com.animalrescue.model.AdoptionApplication;
 import com.animalrescue.model.Animal;
+import com.animalrescue.model.AnimalCare;
 import com.animalrescue.model.Donation;
 import com.animalrescue.model.Donor;
 import com.animalrescue.model.Employee;
@@ -33,6 +34,18 @@ final class SampleData {
             new Animal(3, "Luna", "Cat", "Siamese", "Female", 3, d("2026-10-03"), "In Foster Care", "Tulkarm residential area", "Injured after a road accident"),
             new Animal(4, "Rocky", "Dog", "Labrador", "Male", 4, d("2026-10-04"), "Adopted", "Jenin bus station", "Abandoned by previous owner"),
             new Animal(5, "Coco", "Bird", "Parrot", "Unknown", 1, d("2026-10-05"), "Available", "Ramallah park", "Found with an injured wing")
+        );
+    }
+
+    // animal_care: one employee can care for several animals and the other way round
+    static List<AnimalCare> animalCare() {
+        return List.of(
+            new AnimalCare(1, 1),
+            new AnimalCare(4, 1),
+            new AnimalCare(1, 2),
+            new AnimalCare(2, 2),
+            new AnimalCare(3, 4),
+            new AnimalCare(3, 5)
         );
     }
 

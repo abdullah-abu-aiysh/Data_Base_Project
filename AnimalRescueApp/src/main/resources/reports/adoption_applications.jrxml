@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Report 2: adoption applications with the adopter and the animal (adoption_application JOIN adopter JOIN animal).
+     Filled by com.animalrescue.report.ReportService:
+     - with PostgreSQL: the SQL query below runs on the JDBC connection
+     - without db.properties: the same fields come from the in-memory sample data -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="adoption_applications" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" uuid="6f1c2d3e-2222-4a5b-8c9d-000000000002">
+	<property name="net.sf.jasperreports.export.pdf.glyph.renderer.blocks" value="arabic,arabic_presentation_forms_a,arabic_presentation_forms_b"/>
+	<style name="Base" isDefault="true" fontName="DejaVu Sans" fontSize="9"/>
+	<style name="ColumnHeader" style="Base" forecolor="#FFFFFF" backcolor="#2E7D32" isBold="true"/>
+	<style name="Cell" style="Base">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></conditionExpression>
+			<style mode="Opaque" backcolor="#F1F8E9"/>
+		</conditionalStyle>
+	</style>
+	<style name="GroupHeader" style="Base" forecolor="#1B5E20" fontSize="11" isBold="true"/>
+	<parameter name="PRINTED_BY" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT p.application_id, d.full_name AS adopter, COALESCE(a.name, a.species) AS animal,
+		       p.application_date,
+		       CASE p.status WHEN 'Pending' THEN 'قيد الانتظار' WHEN 'Approved' THEN 'مقبول' WHEN 'Rejected' THEN 'مرفوض' WHEN 'Completed' THEN 'مكتمل' WHEN 'Cancelled' THEN 'ملغى' ELSE p.status END AS status,
+		       p.adoption_date
+		FROM adoption_application p
+		JOIN adopter d ON d.adopter_id = p.adopter_id
+		JOIN animal a ON a.animal_id = p.animal_id
+		ORDER BY p.application_id]]>
+	</queryString>
+	<field name="application_id" class="java.lang.Integer"/>
+	<field name="adopter" class="java.lang.String"/>
+	<field name="animal" class="java.lang.String"/>
+	<field name="application_date" class="java.sql.Date"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="adoption_date" class="java.sql.Date"/>
+	<variable name="COMPLETED_COUNT" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA["مكتمل".equals($F{status}) ? 1 : 0]]></variableExpression>
+	</variable>
+	<title>
+		<band height="70">
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="26" forecolor="#2E7D32"/>
+				<textElement textAlignment="Center"><font size="16" isBold="true"/></textElement>
+				<text><![CDATA[جمعية إنقاذ الحيوانات]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="26" width="555" height="22"/>
+				<textElement textAlignment="Center"><font size="13" isBold="true"/></textElement>
+				<text><![CDATA[تقرير طلبات التبني]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="50" width="555" height="16" forecolor="#616161"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["تاريخ الطباعة: \u202A" + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format(new java.util.Date()) + "\u202C" + ($P{PRINTED_BY} == null ? "" : "     المستخدم: " + $P{PRINTED_BY})]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="22">
+				<staticText>
+					<reportElement style="ColumnHeader" mode="Opaque" x="490" y="0" width="65" height="22"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[رقم الطلب]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="ColumnHeader" mode="Opaque" x="370" y="0" width="120" height="22"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[المتبنّي]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="ColumnHeader" mode="Opaque" x="270" y="0" width="100" height="22"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[الحيوان]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="ColumnHeader" mode="Opaque" x="180" y="0" width="90" height="22"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[تاريخ الطلب]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="ColumnHeader" mode="Opaque" x="95" y="0" width="85" height="22"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[الحالة]]></text>
+				</staticText>
+				<staticText>
+					<reportElement style="ColumnHeader" mode="Opaque" x="0" y="0" width="95" height="22"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<text><![CDATA[تاريخ التبني]]></text>
+				</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement style="Cell" stretchType="RelativeToTallestObject" x="490" y="0" width="65" height="20"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#BDBDBD"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{application_id}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement style="Cell" stretchType="RelativeToTallestObject" x="370" y="0" width="120" height="20"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#BDBDBD"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{adopter}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement style="Cell" stretchType="RelativeToTallestObject" x="270" y="0" width="100" height="20"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#BDBDBD"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{animal}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true" pattern="yyyy-MM-dd">
+					<reportElement style="Cell" stretchType="RelativeToTallestObject" x="180" y="0" width="90" height="20"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#BDBDBD"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{application_date}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement style="Cell" stretchType="RelativeToTallestObject" x="95" y="0" width="85" height="20"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#BDBDBD"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement style="Cell" stretchType="RelativeToTallestObject" x="0" y="0" width="95" height="20"/>
+					<box padding="3"><pen lineWidth="0.5" lineColor="#BDBDBD"/></box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{adoption_date} == null ? "—" : new java.text.SimpleDateFormat("yyyy-MM-dd").format($F{adoption_date})]]></textFieldExpression>
+				</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="4" width="555" height="16" forecolor="#616161"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["صفحة " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="30">
+			<textField>
+				<reportElement style="GroupHeader" x="0" y="8" width="555" height="20"/>
+				<box><topPen lineWidth="1.0" lineColor="#2E7D32"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["عدد الطلبات: " + $V{REPORT_COUNT} + "     منها مكتملة (تم التبني): " + $V{COMPLETED_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

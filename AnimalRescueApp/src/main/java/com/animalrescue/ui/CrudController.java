@@ -1,5 +1,6 @@
 package com.animalrescue.ui;
 
+import com.animalrescue.service.WorkflowDao;
 import java.awt.Component;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -112,7 +113,7 @@ public class CrudController<T> {
         try {
             screen.dao().insert(screen.readForm());
             refresh();
-            FormUtils.showInfo(parent, "تمت إضافة " + screen.entityName() + " بنجاح.");
+            FormUtils.showInfo(parent, withNotes("تمت إضافة " + screen.entityName() + " بنجاح."));
         } catch (InputException e) {
             FormUtils.showInputError(parent, e);
         } catch (SQLException e) {
@@ -128,7 +129,7 @@ public class CrudController<T> {
         try {
             screen.dao().update(screen.readForm());
             refresh();
-            FormUtils.showInfo(parent, "تم تعديل " + screen.entityName() + " بنجاح.");
+            FormUtils.showInfo(parent, withNotes("تم تعديل " + screen.entityName() + " بنجاح."));
         } catch (InputException e) {
             FormUtils.showInputError(parent, e);
         } catch (SQLException e) {
@@ -148,10 +149,20 @@ public class CrudController<T> {
         try {
             screen.dao().delete(id);
             refresh();
-            FormUtils.showInfo(parent, "تم حذف " + screen.entityName() + ".");
+            FormUtils.showInfo(parent, withNotes("تم حذف " + screen.entityName() + "."));
         } catch (SQLException e) {
             // e.g. the row is still used by another table (ON DELETE RESTRICT)
             FormUtils.showDbError(parent, "تعذّر الحذف.", e);
         }
+    }
+
+    /** Adds what the service changed in other tables, e.g. the new status of the animal. */
+    private String withNotes(String message) {
+        if (screen.dao() instanceof WorkflowDao<?> service) {
+            for (String note : service.takeNotes()) {
+                message += "\n\u2022 " + note;
+            }
+        }
+        return message;
     }
 }

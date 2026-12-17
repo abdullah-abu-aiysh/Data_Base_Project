@@ -1,16 +1,17 @@
 package com.animalrescue.ui;
 
+import com.animalrescue.model.Animal;
 import java.awt.Component;
 import java.awt.ComponentOrientation;
 import java.awt.Window;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 import java.util.regex.Pattern;
 import javax.swing.DefaultComboBoxModel;
@@ -112,19 +113,13 @@ public final class FormUtils {
         }
     }
 
-    /** Required date written as yyyy-MM-dd, not in the future. */
-    public static LocalDate requiredDate(JTextField field, String label) throws InputException {
-        String value = required(field, label, 0);
-        LocalDate date;
-        try {
-            date = LocalDate.parse(value);
-        } catch (DateTimeParseException e) {
-            throw new InputException("\"" + label + "\" يجب أن يكون بالصيغة yyyy-MM-dd، مثال: 2026-10-01", field);
+    /** Required date picked in a {@link DateField}; never in the future. */
+    public static LocalDate requiredDate(DateField field, String label) throws InputException {
+        LocalDate date = field.getDate();
+        if (date == null) {
+            throw new InputException("اختر \"" + label + "\" من التقويم.", field);
         }
-        if (date.isAfter(LocalDate.now())) {
-            throw new InputException("\"" + label + "\" لا يمكن أن يكون في المستقبل.", field);
-        }
-        return date;
+        return checkNotFuture(date, field, label);
     }
 
     /** Required phone number: digits, spaces, + or -, 7 to 30 characters. */
@@ -145,16 +140,18 @@ public final class FormUtils {
         return value;
     }
 
-    /** Optional date (yyyy-MM-dd): an empty field becomes NULL. */
-    public static LocalDate optionalDate(JTextField field, String label) throws InputException {
-        if (field.getText().trim().isEmpty()) {
-            return null;
+    /** Optional date picked in a {@link DateField}: an empty field becomes NULL. */
+    public static LocalDate optionalDate(DateField field, String label) throws InputException {
+        LocalDate date = field.getDate();
+        return date == null ? null : checkNotFuture(date, field, label);
+    }
+
+    private static LocalDate checkNotFuture(LocalDate date, Component field, String label)
+            throws InputException {
+        if (date.isAfter(LocalDate.now())) {
+            throw new InputException("\"" + label + "\" لا يمكن أن يكون في المستقبل.", field);
         }
-        try {
-            return LocalDate.parse(field.getText().trim());
-        } catch (DateTimeParseException e) {
-            throw new InputException("\"" + label + "\" يجب أن يكون بالصيغة yyyy-MM-dd، مثال: 2026-10-01", field);
-        }
+        return date;
     }
 
     /** Required amount greater than zero with at most 2 decimals (NUMERIC(12,2)). */
@@ -204,6 +201,38 @@ public final class FormUtils {
         }
         combo.setModel(model);
         return labels;
+    }
+
+    /** id -> "id - name" for the rows, used to show names in the tables. */
+    public static <T> Map<Integer, String> labelsOf(List<T> rows, ToIntFunction<T> idOf,
+            Function<T, String> nameOf) {
+        Map<Integer, String> labels = new HashMap<>();
+        for (T row : rows) {
+            int id = idOf.applyAsInt(row);
+            labels.put(id, id + " - " + nameOf.apply(row));
+        }
+        return labels;
+    }
+
+    /**
+     * Fills the animal combo box with the animals that may be chosen now
+     * (e.g. only "متاح للتبني" for adoption). keepId, when not null, is the animal
+     * of the record being edited: it is listed too, with its status, even if it
+     * may no longer be chosen for a new record.
+     */
+    public static void fillAnimalOptions(JComboBox<Option> combo, List<Animal> animals,
+            Predicate<Animal> eligible, Integer keepId, Function<Animal, String> nameOf) {
+        DefaultComboBoxModel<Option> model = new DefaultComboBoxModel<>();
+        for (Animal a : animals) {
+            boolean kept = keepId != null && a.getAnimalId() == keepId;
+            if (eligible.test(a)) {
+                model.addElement(new Option(a.getAnimalId(), a.getAnimalId() + " - " + nameOf.apply(a)));
+            } else if (kept) {
+                model.addElement(new Option(a.getAnimalId(), a.getAnimalId() + " - " + nameOf.apply(a)
+                        + " (" + ArabicLabels.toArabic(ArabicLabels.ANIMAL_STATUS, a.getStatus()) + ")"));
+            }
+        }
+        combo.setModel(model);
     }
 
     /** Required choice in a foreign-key combo box. */

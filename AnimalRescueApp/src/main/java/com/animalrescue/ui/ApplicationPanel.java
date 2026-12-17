@@ -5,9 +5,12 @@ import com.animalrescue.dao.DaoFactory;
 import com.animalrescue.model.Adopter;
 import com.animalrescue.model.AdoptionApplication;
 import com.animalrescue.model.Animal;
+import com.animalrescue.service.AnimalStatus;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -21,10 +24,26 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
     private final CrudController<AdoptionApplication> crud;
     private Map<Integer, String> adopterLabels = new HashMap<>();
     private Map<Integer, String> animalLabels = new HashMap<>();
+    private List<Animal> animals = new ArrayList<>();
 
     public ApplicationPanel() {
         initComponents();
         crud = new CrudController<>(this, this, tblApplications, txtId, txtSearch);
+        // the adoption date cannot be before the application date
+        dtApplicationDate.addPropertyChangeListener("date",
+                e -> dtAdoptionDate.setMinDate(dtApplicationDate.getDate()));
+        cmbAnimal.setToolTipText("تظهر فقط الحيوانات التي حالتها «متاح للتبني»");
+        // "مكتمل" needs an adoption date, the other statuses must not have one
+        cmbStatus.addActionListener(e -> {
+            boolean completed = "Completed".equals(
+                    ArabicLabels.toDb(ArabicLabels.APPLICATION_STATUS, FormUtils.selected(cmbStatus)));
+            if (completed && dtAdoptionDate.getDate() == null) {
+                dtAdoptionDate.setDate(LocalDate.now());
+            } else if (!completed) {
+                dtAdoptionDate.setDate(null);
+            }
+            dtAdoptionDate.setEnabled(completed);
+        });
     }
 
     /** Reloads the adopter and animal lists, then the table. */
@@ -33,12 +52,35 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
         try {
             adopterLabels = FormUtils.fillOptions(cmbAdopter, DaoFactory.adopterDao().getAll(),
                     Adopter::getAdopterId, Adopter::getFullName, null);
-            animalLabels = FormUtils.fillOptions(cmbAnimal, DaoFactory.animalDao().getAll(),
-                    Animal::getAnimalId, a -> a.getName() != null ? a.getName() : a.getSpecies(), null);
         } catch (SQLException e) {
             FormUtils.showDbError(this, "تعذّر تحميل القوائم.", e);
         }
+        loadAnimals();
         crud.refresh();
+    }
+
+    /** Reads the animals again: their status changes when applications are saved. */
+    private void loadAnimals() {
+        try {
+            animals = DaoFactory.animalDao().getAll();
+        } catch (SQLException e) {
+            animals = new ArrayList<>();
+            FormUtils.showDbError(this, "تعذّر تحميل قائمة الحيوانات.", e);
+        }
+        animalLabels = FormUtils.labelsOf(animals, Animal::getAnimalId, ApplicationPanel::animalName);
+    }
+
+    /**
+     * The animal list shows only animals that can be adopted ("متاح للتبني").
+     * When an old application is shown, its animal is added too, with its status.
+     */
+    private void showAnimalOptions(Integer keepId) {
+        FormUtils.fillAnimalOptions(cmbAnimal, animals, AnimalStatus::canBeAdopted, keepId,
+                ApplicationPanel::animalName);
+    }
+
+    private static String animalName(Animal a) {
+        return a.getName() != null ? a.getName() : a.getSpecies();
     }
 
     @Override
@@ -77,21 +119,24 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
     public AdoptionApplication readForm() throws InputException {
         AdoptionApplication a = new AdoptionApplication();
         a.setApplicationId(FormUtils.requiredId(txtId, "رقم الطلب"));
-        a.setApplicationDate(FormUtils.requiredDate(txtApplicationDate, "تاريخ الطلب"));
+        a.setApplicationDate(FormUtils.requiredDate(dtApplicationDate, "تاريخ الطلب"));
         a.setAdopterId(FormUtils.requiredOption(cmbAdopter, "المتبنّي"));
+        if (cmbAnimal.getItemCount() == 0) {
+            throw new InputException("لا يوجد حالياً حيوان حالته «متاح للتبني».", cmbAnimal);
+        }
         a.setAnimalId(FormUtils.requiredOption(cmbAnimal, "الحيوان"));
         a.setStatus(ArabicLabels.toDb(ArabicLabels.APPLICATION_STATUS, FormUtils.selected(cmbStatus)));
-        LocalDate adoptionDate = FormUtils.optionalDate(txtAdoptionDate, "تاريخ التبني");
+        LocalDate adoptionDate = FormUtils.optionalDate(dtAdoptionDate, "تاريخ التبني");
 
         boolean completed = "Completed".equals(a.getStatus());
         if (completed && adoptionDate == null) {
-            throw new InputException("الطلب المكتمل يحتاج \"تاريخ التبني\".", txtAdoptionDate);
+            throw new InputException("الطلب المكتمل يحتاج \"تاريخ التبني\".", dtAdoptionDate);
         }
         if (!completed && adoptionDate != null) {
-            throw new InputException("\"تاريخ التبني\" يُكتب فقط عندما تكون الحالة \"مكتمل\".", txtAdoptionDate);
+            throw new InputException("\"تاريخ التبني\" يُكتب فقط عندما تكون الحالة \"مكتمل\".", dtAdoptionDate);
         }
         if (adoptionDate != null && adoptionDate.isBefore(a.getApplicationDate())) {
-            throw new InputException("\"تاريخ التبني\" لا يمكن أن يكون قبل تاريخ الطلب.", txtAdoptionDate);
+            throw new InputException("\"تاريخ التبني\" لا يمكن أن يكون قبل تاريخ الطلب.", dtAdoptionDate);
         }
         a.setAdoptionDate(adoptionDate);
         return a;
@@ -99,20 +144,23 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
 
     @Override
     public void fillForm(AdoptionApplication a) {
-        txtApplicationDate.setText(FormUtils.text(a.getApplicationDate()));
+        dtApplicationDate.setDate(a.getApplicationDate());
         FormUtils.selectOption(cmbAdopter, a.getAdopterId());
+        showAnimalOptions(a.getAnimalId());
         FormUtils.selectOption(cmbAnimal, a.getAnimalId());
         cmbStatus.setSelectedItem(ArabicLabels.toArabic(ArabicLabels.APPLICATION_STATUS, a.getStatus()));
-        txtAdoptionDate.setText(FormUtils.text(a.getAdoptionDate()));
+        dtAdoptionDate.setDate(a.getAdoptionDate());
     }
 
     @Override
     public void clearFields() {
-        txtApplicationDate.setText("");
+        dtApplicationDate.setDate(null);
         FormUtils.selectOption(cmbAdopter, null);
+        loadAnimals();
+        showAnimalOptions(null);
         FormUtils.selectOption(cmbAnimal, null);
         cmbStatus.setSelectedIndex(0);
-        txtAdoptionDate.setText("");
+        dtAdoptionDate.setDate(null);
     }
 
     /**
@@ -132,7 +180,7 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
         lblId = new javax.swing.JLabel();
         txtId = new javax.swing.JTextField();
         lblApplicationDate = new javax.swing.JLabel();
-        txtApplicationDate = new javax.swing.JTextField();
+        dtApplicationDate = new com.animalrescue.ui.DateField();
         lblAdopter = new javax.swing.JLabel();
         cmbAdopter = new javax.swing.JComboBox<>();
         lblAnimal = new javax.swing.JLabel();
@@ -140,7 +188,7 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
         lblStatus = new javax.swing.JLabel();
         cmbStatus = new javax.swing.JComboBox<>();
         lblAdoptionDate = new javax.swing.JLabel();
-        txtAdoptionDate = new javax.swing.JTextField();
+        dtAdoptionDate = new com.animalrescue.ui.DateField();
         pnlButtons = new javax.swing.JPanel();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
@@ -167,7 +215,7 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
 
         pnlTop.setLayout(new java.awt.BorderLayout(0, 5));
 
-        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات الطلب (التواريخ بالصيغة 2026-10-01)"));
+        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات الطلب"));
         pnlForm.setLayout(new java.awt.GridBagLayout());
 
         lblId.setText("رقم الطلب *");
@@ -196,7 +244,6 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         pnlForm.add(lblApplicationDate, gridBagConstraints);
 
-        txtApplicationDate.setColumns(16);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
@@ -204,7 +251,7 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnlForm.add(txtApplicationDate, gridBagConstraints);
+        pnlForm.add(dtApplicationDate, gridBagConstraints);
 
         lblAdopter.setText("المتبنّي *");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -266,7 +313,7 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         pnlForm.add(lblAdoptionDate, gridBagConstraints);
 
-        txtAdoptionDate.setColumns(16);
+        dtAdoptionDate.setOptional(true);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 2;
@@ -274,7 +321,7 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnlForm.add(txtAdoptionDate, gridBagConstraints);
+        pnlForm.add(dtAdoptionDate, gridBagConstraints);
 
         pnlTop.add(pnlForm, java.awt.BorderLayout.CENTER);
 
@@ -408,8 +455,8 @@ public class ApplicationPanel extends javax.swing.JPanel implements Page, CrudSc
     private javax.swing.JPanel pnlTop;
     private javax.swing.JScrollPane scrollTable;
     private javax.swing.JTable tblApplications;
-    private javax.swing.JTextField txtAdoptionDate;
-    private javax.swing.JTextField txtApplicationDate;
+    private com.animalrescue.ui.DateField dtAdoptionDate;
+    private com.animalrescue.ui.DateField dtApplicationDate;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables

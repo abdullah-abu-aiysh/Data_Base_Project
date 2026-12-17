@@ -41,7 +41,7 @@
         <mxCell id="umlclass_3" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="Employee" vertex="1">
           <mxGeometry height="242" width="360" x="80" y="172" as="geometry" />
         </mxCell>
-        <mxCell id="attr_4" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ employeeID : String {PK}" vertex="1">
+        <mxCell id="attr_4" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ employeeID : int {PK}" vertex="1">
           <mxGeometry height="26" width="360" y="26" as="geometry" />
         </mxCell>
         <mxCell id="attr_5" parent="umlclass_3" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ fullName : String" vertex="1">
@@ -71,7 +71,7 @@
         <mxCell id="umlclass_13" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="Animal" vertex="1">
           <mxGeometry height="346" width="360" x="820" y="120" as="geometry" />
         </mxCell>
-        <mxCell id="attr_14" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ animalID : String {PK}" vertex="1">
+        <mxCell id="attr_14" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ animalID : int {PK}" vertex="1">
           <mxGeometry height="26" width="360" y="26" as="geometry" />
         </mxCell>
         <mxCell id="attr_15" parent="umlclass_13" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ name : String" vertex="1">
@@ -113,7 +113,7 @@
         <mxCell id="umlclass_27" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;" value="MedicalRecord" vertex="1">
           <mxGeometry height="216" width="360" x="1580" y="185" as="geometry" />
         </mxCell>
-        <mxCell id="attr_28" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ recordID : String {PK}" vertex="1">
+        <mxCell id="attr_28" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ recordID : int {PK}" vertex="1">
           <mxGeometry height="26" width="360" y="26" as="geometry" />
         </mxCell>
         <mxCell id="attr_29" parent="umlclass_27" style="text;align=left;verticalAlign=top;spacingLeft=4;overflow=hidden;rotatable=0;" value="+ examinationDate : Date" vertex="1">
