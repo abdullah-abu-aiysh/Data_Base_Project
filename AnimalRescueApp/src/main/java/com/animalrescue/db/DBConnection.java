@@ -34,8 +34,38 @@ public final class DBConnection {
         return Files.isRegularFile(CONFIG_FILE);
     }
 
-    /** A new connection. The caller closes it (try-with-resources). */
+    /** The connection of the transaction running on this thread, if any. */
+    private static final ThreadLocal<Connection> CURRENT_TRANSACTION = new ThreadLocal<>();
+
+    /**
+     * A connection. The caller closes it (try-with-resources).
+     *
+     * Inside {@link Transaction#run} every DAO call gets the transaction's
+     * connection instead, so several DAO calls commit or roll back together;
+     * closing it then does nothing (the transaction closes it at the end).
+     */
     public static Connection getConnection() throws SQLException {
+        Connection tx = CURRENT_TRANSACTION.get();
+        if (tx != null) {
+            return Transaction.notClosing(tx);
+        }
+        return openConnection();
+    }
+
+    static void setTransaction(Connection con) {
+        if (con == null) {
+            CURRENT_TRANSACTION.remove();
+        } else {
+            CURRENT_TRANSACTION.set(con);
+        }
+    }
+
+    static boolean inTransaction() {
+        return CURRENT_TRANSACTION.get() != null;
+    }
+
+    /** A new physical connection. */
+    static Connection openConnection() throws SQLException {
         Properties p = settings();
         return DriverManager.getConnection(p.getProperty("db.url"),
                 p.getProperty("db.user"), p.getProperty("db.password"));

@@ -5,9 +5,12 @@ import com.animalrescue.dao.DaoFactory;
 import com.animalrescue.model.Animal;
 import com.animalrescue.model.FosterCaregiver;
 import com.animalrescue.model.FosterPlacement;
+import com.animalrescue.service.AnimalStatus;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -20,24 +23,52 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
     private final CrudController<FosterPlacement> crud;
     private Map<Integer, String> animalLabels = new HashMap<>();
     private Map<Integer, String> caregiverLabels = new HashMap<>();
+    private List<Animal> animals = new ArrayList<>();
 
     public PlacementPanel() {
         initComponents();
         crud = new CrudController<>(this, this, tblPlacements, txtId, txtSearch);
+        // the end date cannot be before the start date (chk_foster_dates)
+        dtStartDate.addPropertyChangeListener("date", e -> dtEndDate.setMinDate(dtStartDate.getDate()));
+        cmbAnimal.setToolTipText("تظهر فقط الحيوانات التي حالتها «متاح للتبني» أو «تحت العلاج»");
+        dtEndDate.setToolTipText("اتركه فارغاً ما دام الحيوان عند مقدّم الرعاية، وأدخله عند إرجاعه إلى الملجأ");
     }
 
     /** Reloads the animal and caregiver lists, then the table. */
     @Override
     public void refresh() {
         try {
-            animalLabels = FormUtils.fillOptions(cmbAnimal, DaoFactory.animalDao().getAll(),
-                    Animal::getAnimalId, a -> a.getName() != null ? a.getName() : a.getSpecies(), null);
             caregiverLabels = FormUtils.fillOptions(cmbCaregiver, DaoFactory.caregiverDao().getAll(),
                     FosterCaregiver::getCaregiverId, FosterCaregiver::getFullName, null);
         } catch (SQLException e) {
             FormUtils.showDbError(this, "تعذّر تحميل القوائم.", e);
         }
+        loadAnimals();
         crud.refresh();
+    }
+
+    /** Reads the animals again: their status changes when placements are saved. */
+    private void loadAnimals() {
+        try {
+            animals = DaoFactory.animalDao().getAll();
+        } catch (SQLException e) {
+            animals = new ArrayList<>();
+            FormUtils.showDbError(this, "تعذّر تحميل قائمة الحيوانات.", e);
+        }
+        animalLabels = FormUtils.labelsOf(animals, Animal::getAnimalId, PlacementPanel::animalName);
+    }
+
+    /**
+     * The animal list shows only animals that can go to foster care now.
+     * When an old placement is shown, its animal is added too, with its status.
+     */
+    private void showAnimalOptions(Integer keepId) {
+        FormUtils.fillAnimalOptions(cmbAnimal, animals, AnimalStatus::canBeFostered, keepId,
+                PlacementPanel::animalName);
+    }
+
+    private static String animalName(Animal a) {
+        return a.getName() != null ? a.getName() : a.getSpecies();
     }
 
     @Override
@@ -75,12 +106,15 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
     public FosterPlacement readForm() throws InputException {
         FosterPlacement p = new FosterPlacement();
         p.setPlacementId(FormUtils.requiredId(txtId, "رقم الإيداع"));
+        if (cmbAnimal.getItemCount() == 0) {
+            throw new InputException("لا يوجد حالياً حيوان يمكن إيداعه (متاح للتبني أو تحت العلاج).", cmbAnimal);
+        }
         p.setAnimalId(FormUtils.requiredOption(cmbAnimal, "الحيوان"));
         p.setCaregiverId(FormUtils.requiredOption(cmbCaregiver, "مقدّم الرعاية"));
-        p.setStartDate(FormUtils.requiredDate(txtStartDate, "تاريخ البداية"));
-        LocalDate end = FormUtils.optionalDate(txtEndDate, "تاريخ النهاية");
+        p.setStartDate(FormUtils.requiredDate(dtStartDate, "تاريخ البداية"));
+        LocalDate end = FormUtils.optionalDate(dtEndDate, "تاريخ النهاية");
         if (end != null && end.isBefore(p.getStartDate())) {   // chk_foster_dates
-            throw new InputException("\"تاريخ النهاية\" لا يمكن أن يكون قبل تاريخ البداية.", txtEndDate);
+            throw new InputException("\"تاريخ النهاية\" لا يمكن أن يكون قبل تاريخ البداية.", dtEndDate);
         }
         p.setEndDate(end);
         return p;
@@ -88,18 +122,21 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
 
     @Override
     public void fillForm(FosterPlacement p) {
+        showAnimalOptions(p.getAnimalId());
         FormUtils.selectOption(cmbAnimal, p.getAnimalId());
         FormUtils.selectOption(cmbCaregiver, p.getCaregiverId());
-        txtStartDate.setText(FormUtils.text(p.getStartDate()));
-        txtEndDate.setText(FormUtils.text(p.getEndDate()));
+        dtStartDate.setDate(p.getStartDate());
+        dtEndDate.setDate(p.getEndDate());
     }
 
     @Override
     public void clearFields() {
+        loadAnimals();
+        showAnimalOptions(null);
         FormUtils.selectOption(cmbAnimal, null);
         FormUtils.selectOption(cmbCaregiver, null);
-        txtStartDate.setText("");
-        txtEndDate.setText("");
+        dtStartDate.setDate(null);
+        dtEndDate.setDate(null);
     }
 
     /**
@@ -123,9 +160,9 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
         lblCaregiver = new javax.swing.JLabel();
         cmbCaregiver = new javax.swing.JComboBox<>();
         lblStartDate = new javax.swing.JLabel();
-        txtStartDate = new javax.swing.JTextField();
+        dtStartDate = new com.animalrescue.ui.DateField();
         lblEndDate = new javax.swing.JLabel();
-        txtEndDate = new javax.swing.JTextField();
+        dtEndDate = new com.animalrescue.ui.DateField();
         pnlButtons = new javax.swing.JPanel();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
@@ -152,7 +189,7 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
 
         pnlTop.setLayout(new java.awt.BorderLayout(0, 5));
 
-        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات الإيداع (التواريخ بالصيغة 2026-10-01)"));
+        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات الإيداع"));
         pnlForm.setLayout(new java.awt.GridBagLayout());
 
         lblId.setText("رقم الإيداع *");
@@ -215,7 +252,6 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         pnlForm.add(lblStartDate, gridBagConstraints);
 
-        txtStartDate.setColumns(16);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 1;
@@ -223,7 +259,7 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnlForm.add(txtStartDate, gridBagConstraints);
+        pnlForm.add(dtStartDate, gridBagConstraints);
 
         lblEndDate.setText("تاريخ النهاية");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -233,7 +269,7 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         pnlForm.add(lblEndDate, gridBagConstraints);
 
-        txtEndDate.setColumns(16);
+        dtEndDate.setOptional(true);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -241,7 +277,7 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnlForm.add(txtEndDate, gridBagConstraints);
+        pnlForm.add(dtEndDate, gridBagConstraints);
 
         pnlTop.add(pnlForm, java.awt.BorderLayout.CENTER);
 
@@ -373,9 +409,9 @@ public class PlacementPanel extends javax.swing.JPanel implements Page, CrudScre
     private javax.swing.JPanel pnlTop;
     private javax.swing.JScrollPane scrollTable;
     private javax.swing.JTable tblPlacements;
-    private javax.swing.JTextField txtEndDate;
+    private com.animalrescue.ui.DateField dtEndDate;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtSearch;
-    private javax.swing.JTextField txtStartDate;
+    private com.animalrescue.ui.DateField dtStartDate;
     // End of variables declaration//GEN-END:variables
 }

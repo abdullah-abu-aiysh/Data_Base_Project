@@ -29,6 +29,7 @@ cp "mapping/Animal.C/erd postgresql.png"             "$OUT/3_Diagrams/ERD_pgAdmi
 
 # 4. Other files
 cp requirementsAndDiagrams/Requiremnts.txt "$OUT/4_Other/Requirements.txt"
+cp database/REQUIREMENTS_CHECK.md "$OUT/4_Other/"
 cp database/SUBMISSION_README.txt "$OUT/README.txt"
 
 # Zip for upload

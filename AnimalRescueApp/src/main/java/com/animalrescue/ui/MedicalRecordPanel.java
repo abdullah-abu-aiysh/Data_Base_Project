@@ -76,7 +76,7 @@ public class MedicalRecordPanel extends javax.swing.JPanel implements Page, Crud
     public MedicalRecord readForm() throws InputException {
         MedicalRecord m = new MedicalRecord();
         m.setRecordId(FormUtils.requiredId(txtId, "رقم السجل"));
-        m.setExaminationDate(FormUtils.requiredDate(txtExaminationDate, "تاريخ الفحص"));
+        m.setExaminationDate(FormUtils.requiredDate(dtExaminationDate, "تاريخ الفحص"));
         m.setAnimalId(FormUtils.requiredOption(cmbAnimal, "الحيوان"));
         m.setEmployeeId(FormUtils.requiredOption(cmbEmployee, "الطبيب / الموظف المسؤول"));
         m.setDiagnosis(FormUtils.required(txtDiagnosis, "التشخيص", 0));
@@ -87,7 +87,7 @@ public class MedicalRecordPanel extends javax.swing.JPanel implements Page, Crud
 
     @Override
     public void fillForm(MedicalRecord m) {
-        txtExaminationDate.setText(FormUtils.text(m.getExaminationDate()));
+        dtExaminationDate.setDate(m.getExaminationDate());
         FormUtils.selectOption(cmbAnimal, m.getAnimalId());
         FormUtils.selectOption(cmbEmployee, m.getEmployeeId());
         txtDiagnosis.setText(m.getDiagnosis());
@@ -97,7 +97,7 @@ public class MedicalRecordPanel extends javax.swing.JPanel implements Page, Crud
 
     @Override
     public void clearFields() {
-        txtExaminationDate.setText("");
+        dtExaminationDate.setDate(null);
         FormUtils.selectOption(cmbAnimal, null);
         FormUtils.selectOption(cmbEmployee, null);
         txtDiagnosis.setText("");
@@ -122,7 +122,7 @@ public class MedicalRecordPanel extends javax.swing.JPanel implements Page, Crud
         lblId = new javax.swing.JLabel();
         txtId = new javax.swing.JTextField();
         lblExaminationDate = new javax.swing.JLabel();
-        txtExaminationDate = new javax.swing.JTextField();
+        dtExaminationDate = new com.animalrescue.ui.DateField();
         lblAnimal = new javax.swing.JLabel();
         cmbAnimal = new javax.swing.JComboBox<>();
         lblEmployee = new javax.swing.JLabel();
@@ -159,7 +159,7 @@ public class MedicalRecordPanel extends javax.swing.JPanel implements Page, Crud
 
         pnlTop.setLayout(new java.awt.BorderLayout(0, 5));
 
-        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات السجل الطبي (التواريخ بالصيغة 2026-10-01)"));
+        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات السجل الطبي"));
         pnlForm.setLayout(new java.awt.GridBagLayout());
 
         lblId.setText("رقم السجل *");
@@ -188,7 +188,6 @@ public class MedicalRecordPanel extends javax.swing.JPanel implements Page, Crud
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         pnlForm.add(lblExaminationDate, gridBagConstraints);
 
-        txtExaminationDate.setColumns(16);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
@@ -196,7 +195,7 @@ public class MedicalRecordPanel extends javax.swing.JPanel implements Page, Crud
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnlForm.add(txtExaminationDate, gridBagConstraints);
+        pnlForm.add(dtExaminationDate, gridBagConstraints);
 
         lblAnimal.setText("الحيوان *");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -419,7 +418,7 @@ public class MedicalRecordPanel extends javax.swing.JPanel implements Page, Crud
     private javax.swing.JScrollPane scrollTable;
     private javax.swing.JTable tblRecords;
     private javax.swing.JTextField txtDiagnosis;
-    private javax.swing.JTextField txtExaminationDate;
+    private com.animalrescue.ui.DateField dtExaminationDate;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtNotes;
     private javax.swing.JTextField txtSearch;

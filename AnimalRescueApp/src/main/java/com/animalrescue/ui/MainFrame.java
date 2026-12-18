@@ -25,7 +25,7 @@ public class MainFrame extends javax.swing.JFrame {
     public MainFrame(AppUser user) {
         initComponents();
         lblUser.setText("المستخدم: " + user.getFullName());
-        lblStatus.setText("تاريخ اليوم: " + LocalDate.now() + "    |    "
+        lblStatus.setText("تاريخ اليوم: \u202A" + LocalDate.now() + "\u202C    |    "
                 + (DaoFactory.isUsingDatabase()
                         ? "متصل بقاعدة بيانات PostgreSQL"
                         : "وضع تجريبي: بيانات مؤقتة (لا يوجد ملف db.properties)"));
@@ -34,12 +34,14 @@ public class MainFrame extends javax.swing.JFrame {
         addPage("Animals", new AnimalPanel(), btnNavAnimals);
         addPage("MedicalRecords", new MedicalRecordPanel(), btnNavMedicalRecords);
         addPage("Employees", new EmployeePanel(), btnNavEmployees);
+        addPage("Care", new AnimalCarePanel(), btnNavCare);
         addPage("Adopters", new AdopterPanel(), btnNavAdopters);
         addPage("Applications", new ApplicationPanel(), btnNavApplications);
         addPage("Caregivers", new CaregiverPanel(), btnNavCaregivers);
         addPage("Placements", new PlacementPanel(), btnNavPlacements);
         addPage("Donors", new DonorPanel(), btnNavDonors);
         addPage("Donations", new DonationPanel(), btnNavDonations);
+        addPage("Reports", new ReportsPanel(user), btnNavReports);
 
         FormUtils.applyArabic(this);
         setMinimumSize(new Dimension(1200, 760));
@@ -88,12 +90,14 @@ public class MainFrame extends javax.swing.JFrame {
         btnNavAnimals = new javax.swing.JToggleButton();
         btnNavMedicalRecords = new javax.swing.JToggleButton();
         btnNavEmployees = new javax.swing.JToggleButton();
+        btnNavCare = new javax.swing.JToggleButton();
         btnNavAdopters = new javax.swing.JToggleButton();
         btnNavApplications = new javax.swing.JToggleButton();
         btnNavCaregivers = new javax.swing.JToggleButton();
         btnNavPlacements = new javax.swing.JToggleButton();
         btnNavDonors = new javax.swing.JToggleButton();
         btnNavDonations = new javax.swing.JToggleButton();
+        btnNavReports = new javax.swing.JToggleButton();
         pnlContent = new javax.swing.JPanel();
         lblStatus = new javax.swing.JLabel();
 
@@ -174,6 +178,16 @@ public class MainFrame extends javax.swing.JFrame {
             }
         });
         pnlNav.add(btnNavEmployees);
+        btnNavCare.setFont(new java.awt.Font("Tahoma", 0, 15)); // NOI18N
+        btnNavCare.setText("رعاية الموظفين للحيوانات");
+        btnNavCare.setHorizontalAlignment(javax.swing.SwingConstants.LEADING);
+        btnNavCare.setPreferredSize(new java.awt.Dimension(220, 40));
+        btnNavCare.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnNavCareActionPerformed(evt);
+            }
+        });
+        pnlNav.add(btnNavCare);
         btnNavAdopters.setFont(new java.awt.Font("Tahoma", 0, 15)); // NOI18N
         btnNavAdopters.setText("المتبنّون");
         btnNavAdopters.setHorizontalAlignment(javax.swing.SwingConstants.LEADING);
@@ -234,6 +248,16 @@ public class MainFrame extends javax.swing.JFrame {
             }
         });
         pnlNav.add(btnNavDonations);
+        btnNavReports.setFont(new java.awt.Font("Tahoma", 0, 15)); // NOI18N
+        btnNavReports.setText("التقارير");
+        btnNavReports.setHorizontalAlignment(javax.swing.SwingConstants.LEADING);
+        btnNavReports.setPreferredSize(new java.awt.Dimension(220, 40));
+        btnNavReports.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnNavReportsActionPerformed(evt);
+            }
+        });
+        pnlNav.add(btnNavReports);
         pnlSidebar.add(pnlNav, java.awt.BorderLayout.NORTH);
 
         getContentPane().add(pnlSidebar, java.awt.BorderLayout.LINE_START);
@@ -270,6 +294,10 @@ public class MainFrame extends javax.swing.JFrame {
         showPage("Employees");
     }//GEN-LAST:event_btnNavEmployeesActionPerformed
 
+    private void btnNavCareActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNavCareActionPerformed
+        showPage("Care");
+    }//GEN-LAST:event_btnNavCareActionPerformed
+
     private void btnNavAdoptersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNavAdoptersActionPerformed
         showPage("Adopters");
     }//GEN-LAST:event_btnNavAdoptersActionPerformed
@@ -294,11 +322,16 @@ public class MainFrame extends javax.swing.JFrame {
         showPage("Donations");
     }//GEN-LAST:event_btnNavDonationsActionPerformed
 
+    private void btnNavReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNavReportsActionPerformed
+        showPage("Reports");
+    }//GEN-LAST:event_btnNavReportsActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogout;
     private javax.swing.JToggleButton btnNavAdopters;
     private javax.swing.JToggleButton btnNavAnimals;
     private javax.swing.JToggleButton btnNavApplications;
+    private javax.swing.JToggleButton btnNavCare;
     private javax.swing.JToggleButton btnNavCaregivers;
     private javax.swing.JToggleButton btnNavDonations;
     private javax.swing.JToggleButton btnNavDonors;
@@ -306,6 +339,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JToggleButton btnNavHome;
     private javax.swing.JToggleButton btnNavMedicalRecords;
     private javax.swing.JToggleButton btnNavPlacements;
+    private javax.swing.JToggleButton btnNavReports;
     private javax.swing.JLabel lblAppTitle;
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblUser;

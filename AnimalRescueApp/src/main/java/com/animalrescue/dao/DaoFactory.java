@@ -12,6 +12,9 @@ import com.animalrescue.model.Employee;
 import com.animalrescue.model.FosterCaregiver;
 import com.animalrescue.model.FosterPlacement;
 import com.animalrescue.model.MedicalRecord;
+import com.animalrescue.service.AdoptionService;
+import com.animalrescue.service.AnimalService;
+import com.animalrescue.service.FosterService;
 
 /**
  * The one place where the screens get their DAOs.
@@ -26,7 +29,7 @@ public final class DaoFactory {
 
     private static final UserDao USERS = USE_DATABASE ? new AppUserDAO() : new InMemoryUserDao();
 
-    private static final CrudDao<Animal> ANIMALS = USE_DATABASE ? new AnimalDAO() : new InMemoryDao<>(
+    private static final CrudDao<Animal> ANIMAL_TABLE = USE_DATABASE ? new AnimalDAO() : new InMemoryDao<>(
             Animal::getAnimalId,
             (a, k) -> anyContains(k, a.getName(), a.getSpecies(), a.getBreed(),
                     a.getStatus(), a.getFoundLocation(), a.getRescueReason()),
@@ -48,7 +51,7 @@ public final class DaoFactory {
             (m, k) -> anyContains(k, m.getDiagnosis(), m.getTreatment(), m.getNotes(), m.getExaminationDate()),
             SampleData.medicalRecords());
 
-    private static final CrudDao<AdoptionApplication> APPLICATIONS = USE_DATABASE ? new AdoptionApplicationDAO() : new InMemoryDao<>(
+    private static final CrudDao<AdoptionApplication> APPLICATION_TABLE = USE_DATABASE ? new AdoptionApplicationDAO() : new InMemoryDao<>(
             AdoptionApplication::getApplicationId,
             (a, k) -> anyContains(k, a.getStatus(), a.getApplicationDate(), a.getAdoptionDate()),
             SampleData.applications());
@@ -58,7 +61,7 @@ public final class DaoFactory {
             (c, k) -> anyContains(k, c.getFullName(), c.getPhoneNumber(), c.getAddress()),
             SampleData.caregivers());
 
-    private static final CrudDao<FosterPlacement> PLACEMENTS = USE_DATABASE ? new FosterPlacementDAO() : new InMemoryDao<>(
+    private static final CrudDao<FosterPlacement> PLACEMENT_TABLE = USE_DATABASE ? new FosterPlacementDAO() : new InMemoryDao<>(
             FosterPlacement::getPlacementId,
             (p, k) -> anyContains(k, p.getStartDate(), p.getEndDate()),
             SampleData.placements());
@@ -72,6 +75,15 @@ public final class DaoFactory {
             Donation::getDonationId,
             (d, k) -> anyContains(k, d.getDonationType(), d.getDescription(), d.getDonationDate()),
             SampleData.donations());
+
+    private static final CareDao CARE = USE_DATABASE ? new AnimalCareDAO()
+            : new InMemoryCareDao(SampleData.animalCare(), ANIMAL_TABLE, EMPLOYEES);
+
+    // The screens of these three tables use the services, which also keep animal.status
+    // in step with adoptions and foster placements (see package service).
+    private static final AnimalService ANIMALS = new AnimalService(ANIMAL_TABLE, PLACEMENT_TABLE);
+    private static final AdoptionService APPLICATIONS = new AdoptionService(APPLICATION_TABLE, ANIMAL_TABLE);
+    private static final FosterService PLACEMENTS = new FosterService(PLACEMENT_TABLE, ANIMAL_TABLE);
 
     private DaoFactory() {
     }
@@ -89,4 +101,5 @@ public final class DaoFactory {
     public static CrudDao<FosterPlacement> placementDao() { return PLACEMENTS; }
     public static CrudDao<Donor> donorDao() { return DONORS; }
     public static CrudDao<Donation> donationDao() { return DONATIONS; }
+    public static CareDao careDao() { return CARE; }
 }

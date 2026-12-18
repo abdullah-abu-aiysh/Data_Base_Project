@@ -74,7 +74,7 @@ public class DonationPanel extends javax.swing.JPanel implements Page, CrudScree
         Donation d = new Donation();
         d.setDonationId(FormUtils.requiredId(txtId, "رقم التبرع"));
         d.setDonorId(FormUtils.optionalOption(cmbDonor));
-        d.setDonationDate(FormUtils.requiredDate(txtDonationDate, "تاريخ التبرع"));
+        d.setDonationDate(FormUtils.requiredDate(dtDonationDate, "تاريخ التبرع"));
         d.setDonationType(ArabicLabels.toDb(ArabicLabels.DONATION_TYPE, FormUtils.selected(cmbType)));
         d.setAmountOrEstimatedValue(FormUtils.requiredAmount(txtAmount, "المبلغ / القيمة التقديرية"));
         d.setDescription(FormUtils.optional(txtDescription, "الوصف", 0));
@@ -84,7 +84,7 @@ public class DonationPanel extends javax.swing.JPanel implements Page, CrudScree
     @Override
     public void fillForm(Donation d) {
         FormUtils.selectOption(cmbDonor, d.getDonorId());
-        txtDonationDate.setText(FormUtils.text(d.getDonationDate()));
+        dtDonationDate.setDate(d.getDonationDate());
         cmbType.setSelectedItem(ArabicLabels.toArabic(ArabicLabels.DONATION_TYPE, d.getDonationType()));
         txtAmount.setText(d.getAmountOrEstimatedValue().toPlainString());
         txtDescription.setText(FormUtils.text(d.getDescription()));
@@ -93,7 +93,7 @@ public class DonationPanel extends javax.swing.JPanel implements Page, CrudScree
     @Override
     public void clearFields() {
         FormUtils.selectOption(cmbDonor, null);
-        txtDonationDate.setText("");
+        dtDonationDate.setDate(null);
         cmbType.setSelectedIndex(0);
         txtAmount.setText("");
         txtDescription.setText("");
@@ -118,7 +118,7 @@ public class DonationPanel extends javax.swing.JPanel implements Page, CrudScree
         lblDonor = new javax.swing.JLabel();
         cmbDonor = new javax.swing.JComboBox<>();
         lblDonationDate = new javax.swing.JLabel();
-        txtDonationDate = new javax.swing.JTextField();
+        dtDonationDate = new com.animalrescue.ui.DateField();
         lblType = new javax.swing.JLabel();
         cmbType = new javax.swing.JComboBox<>();
         lblAmount = new javax.swing.JLabel();
@@ -151,7 +151,7 @@ public class DonationPanel extends javax.swing.JPanel implements Page, CrudScree
 
         pnlTop.setLayout(new java.awt.BorderLayout(0, 5));
 
-        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات التبرع (التواريخ بالصيغة 2026-10-01)"));
+        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder("بيانات التبرع"));
         pnlForm.setLayout(new java.awt.GridBagLayout());
 
         lblId.setText("رقم التبرع *");
@@ -197,7 +197,6 @@ public class DonationPanel extends javax.swing.JPanel implements Page, CrudScree
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         pnlForm.add(lblDonationDate, gridBagConstraints);
 
-        txtDonationDate.setColumns(16);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -205,7 +204,7 @@ public class DonationPanel extends javax.swing.JPanel implements Page, CrudScree
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnlForm.add(txtDonationDate, gridBagConstraints);
+        pnlForm.add(dtDonationDate, gridBagConstraints);
 
         lblType.setText("نوع التبرع *");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -394,7 +393,7 @@ public class DonationPanel extends javax.swing.JPanel implements Page, CrudScree
     private javax.swing.JTable tblDonations;
     private javax.swing.JTextField txtAmount;
     private javax.swing.JTextField txtDescription;
-    private javax.swing.JTextField txtDonationDate;
+    private com.animalrescue.ui.DateField dtDonationDate;
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
